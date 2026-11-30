@@ -1,0 +1,19 @@
+---
+/**
+ * Strona główna – na razie szkielet: pokazuje, że treść czyta się z site.ts
+ * i że kolejność sekcji pochodzi z site.sections. Komponenty sekcji
+ * podmienią te placeholdery w etapie 3.
+ */
+import Base from '../layouts/Base.astro';
+import { site, hero } from '../data/site';
+---
+
+<Base>
+  <main>
+    <h1>{hero.title.join(' ')}</h1>
+    <p>{hero.lead}</p>
+    <ol>
+      {site.sections.map((id) => <li>{id}</li>)}
+    </ol>
+  </main>
+</Base>
