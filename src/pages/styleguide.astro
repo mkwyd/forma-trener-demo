@@ -1,0 +1,115 @@
+---
+/**
+ * Podgląd systemu projektowego (kolory, typografia, przyciski).
+ * Przydaje się przy przerabianiu strony pod nowego klienta: zmieniasz
+ * site.ts i od razu widzisz, czy wszystko gra. Strona jest ukryta przed Google (noindex).
+ */
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const colors = Object.entries(site.theme.colors);
+---
+
+<Base title="System projektowy – FORMA" noindex>
+  <main id="main" class="container section">
+    <div class="section-head">
+      <span class="section-head__num">00</span>
+      <span class="eyebrow">System projektowy</span>
+    </div>
+
+    <h2 class="sg-title">Kolory</h2>
+    <ul class="sg-swatches" role="list">
+      {
+        colors.map(([name, value]) => (
+          <li>
+            <span class={`sg-swatch sg-swatch--${name}`} />
+            <strong>{name}</strong>
+            <span class="muted small tabular">{value}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="sg-title">Typografia</h2>
+    <div class="sg-type">
+      <p class="eyebrow muted">h1 · {site.theme.fonts.display} · step-5</p>
+      <p class="h1 display">Forma, która <em>mieści się</em> w kalendarzu.</p>
+      <p class="eyebrow muted">h2 · step-4</p>
+      <p class="h2 display">Trenuję ludzi, którzy nie mają czasu.</p>
+      <p class="eyebrow muted">h3 · step-2</p>
+      <p class="h3 display">Trening personalny 1:1</p>
+      <p class="eyebrow muted">lead · {site.theme.fonts.body} · step-1</p>
+      <p class="lead">Trzy treningi w tygodniu, plan dopasowany do Twojej pracy i ktoś, kto pilnuje techniki.</p>
+      <p class="eyebrow muted">tekst · step-0</p>
+      <p class="prose">
+        Zażółć gęślą jaźń. Zaczynamy od tego, jak się ruszasz i ile masz czasu. Dopiero potem dobieramy ćwiczenia.
+        Większość moich podopiecznych to osoby 30+, które wracają do sportu po przerwie.
+      </p>
+      <p class="eyebrow muted">cena · cyfry tabelaryczne</p>
+      <p class="h2 display tabular">2 040 zł</p>
+    </div>
+
+    <h2 class="sg-title">Przyciski i linki</h2>
+    <div class="sg-row">
+      <a class="btn" href="#">Umów konsultację <span class="btn__arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--outline" href="#">Zobacz ofertę</a>
+      <a class="link" href="#">Link z animowanym podkreśleniem</a>
+    </div>
+
+    <section class="section section--dark sg-dark">
+      <div class="section-head">
+        <span class="section-head__num">05</span>
+        <span class="eyebrow">Ciemna sekcja</span>
+      </div>
+      <p class="h2 display">Tak wygląda sekcja <em>na ciemnym tle</em>.</p>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .sg-title {
+    font-size: var(--step-3);
+    margin: var(--space-2xl) 0 var(--space-l);
+  }
+  .sg-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: var(--space-m);
+  }
+  .sg-swatches li {
+    display: grid;
+    gap: var(--space-3xs);
+  }
+  .sg-swatch {
+    display: block;
+    aspect-ratio: 4 / 3;
+    border: var(--line);
+  }
+  .sg-swatch--bg { background: var(--color-bg); }
+  .sg-swatch--bgAlt { background: var(--color-bg-alt); }
+  .sg-swatch--ink { background: var(--color-ink); }
+  .sg-swatch--inkMuted { background: var(--color-ink-muted); }
+  .sg-swatch--line { background: var(--color-line); }
+  .sg-swatch--accent { background: var(--color-accent); }
+  .sg-swatch--accentInk { background: var(--color-accent-ink); }
+  .sg-type {
+    display: grid;
+    gap: var(--space-xs);
+  }
+  .sg-type .eyebrow:not(:first-child) {
+    margin-top: var(--space-l);
+  }
+  .sg-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m);
+  }
+  .sg-dark {
+    margin-top: var(--space-2xl);
+    padding-inline: var(--gutter);
+  }
+  .sg-dark em {
+    color: inherit;
+  }
+</style>

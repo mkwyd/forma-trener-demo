@@ -4,6 +4,8 @@
  * Fonty, tokeny, JSON-LD i favicony dojdą w kolejnych etapach.
  */
 import { site } from '../data/site';
+import '../styles/fonts.css';
+import '../styles/global.css';
 
 interface Props {
   title?: string;
@@ -27,6 +29,12 @@ const ogImage = new URL(site.seo.ogImage, site.url).href;
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
+    <!-- Kolory i fonty z site.ts (generowane przez src/pages/theme.css.ts) -->
+    <link rel="stylesheet" href="/theme.css" />
+    <!-- Wczytaj od razu fonty widoczne „nad zgięciem”, żeby tekst nie przeskakiwał -->
+    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={site.locale} />
     <meta property="og:site_name" content={site.business.brand} />
@@ -37,6 +45,7 @@ const ogImage = new URL(site.seo.ogImage, site.url).href;
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Przejdź do treści</a>
     {
       site.demo.enabled && (
         <p class="demo-bar">
