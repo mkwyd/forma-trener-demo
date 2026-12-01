@@ -136,6 +136,7 @@ export const hero = {
   primaryCta: { label: 'Umów konsultację', href: '#kontakt' },
   secondaryCta: { label: 'Zobacz ofertę', href: '#oferta' },
   facts: ['Studio na Mokotowie', 'Treningi online', 'Od 2014 roku'],
+  scrollCue: { label: 'Przewiń', href: '#o-mnie' },
   image: { src: 'hero.jpg', alt: 'Podopieczna wykonuje martwy ciąg ze sztangą, trener obserwuje technikę' },
 };
 

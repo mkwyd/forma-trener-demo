@@ -355,25 +355,6 @@ a {
   .js [data-reveal-delay='2'] { transition-delay: 180ms; }
   .js [data-reveal-delay='3'] { transition-delay: 270ms; }
   .js [data-reveal-delay='4'] { transition-delay: 360ms; }
-
-  /* Linie hasła w hero wysuwają się spod „maski” */
-  .js .hero__line[data-reveal] {
-    transform: translateY(40%);
-  }
-  .js .hero__line[data-reveal].is-visible {
-    transform: none;
-  }
-
-  /* Zdjęcie w hero: delikatne „wyostrzenie” przy wejściu */
-  .js [data-parallax] img {
-    animation: hero-in 1.6s var(--ease-out) both;
-  }
-  @keyframes hero-in {
-    from {
-      opacity: 0;
-      scale: 1.06;
-    }
-  }
 }
 
 /* ============ Ruch: szacunek dla prefers-reduced-motion ============ */
