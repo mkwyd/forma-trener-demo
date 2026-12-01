@@ -29,6 +29,19 @@ const RATE_LIMIT_WINDOW = 60 * 60; // …na godzinę z jednego IP
 
 // ---------- Odpowiedzi ----------
 
+/**
+ * Plik _headers działa tylko dla plików statycznych – odpowiedzi funkcji muszą mieć
+ * nagłówki bezpieczeństwa ustawione tutaj. API zwraca tylko JSON, więc CSP może być
+ * najostrzejsze z możliwych: „nic nie wolno”.
+ */
+const SECURITY_HEADERS = {
+  'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'Cache-Control': 'no-store',
+};
+
 const wantsJson = (request: Request) => (request.headers.get('Accept') ?? '').includes('application/json');
 
 /** Odpowiedź dla fetch (JSON) albo przekierowanie, gdy formularz wysłano bez JS. */
@@ -36,11 +49,14 @@ function reply(request: Request, status: number, body: Record<string, unknown>) 
   if (wantsJson(request)) {
     return new Response(JSON.stringify(body), {
       status,
-      headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+      headers: { ...SECURITY_HEADERS, 'Content-Type': 'application/json; charset=utf-8' },
     });
   }
   const page = body.ok ? '/wiadomosc-wyslana' : '/wiadomosc-blad';
-  return Response.redirect(new URL(page, request.url).toString(), 303);
+  return new Response(null, {
+    status: 303,
+    headers: { ...SECURITY_HEADERS, Location: new URL(page, request.url).toString() },
+  });
 }
 
 // ---------- Pomocnicze ----------
@@ -188,4 +204,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
 /** Każda inna metoda niż POST (np. wejście na /api/contact w przeglądarce). */
 export const onRequest: PagesFunction<Env> = async () =>
-  new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } });
+  new Response('Method Not Allowed', {
+    status: 405,
+    headers: { ...SECURITY_HEADERS, Allow: 'POST', 'Content-Type': 'text/plain; charset=utf-8' },
+  });
