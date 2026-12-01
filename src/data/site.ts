@@ -421,6 +421,8 @@ export const contact = {
     success: 'Dziękuję! Wiadomość dotarła – odezwę się w ciągu jednego dnia roboczego.',
     error: 'Nie udało się wysłać wiadomości. Spróbuj ponownie albo zadzwoń.',
     turnstileNote: 'Formularz chroni Cloudflare Turnstile – bez ciasteczek śledzących.',
+    /** Widoczne tylko, gdy site.demo.enabled = true. */
+    demoNote: 'Formularz demonstracyjny – działa w pełni (walidacja, ochrona przed spamem), ale wiadomość nie jest nigdzie wysyłana.',
     // Strony pokazywane, gdy formularz wysłano bez JavaScriptu
     successPage: { title: 'Wiadomość wysłana', back: 'Wróć na stronę główną' },
     errorPage: {

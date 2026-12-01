@@ -121,7 +121,12 @@ async function sendEmail(env: Env, data: ContactData): Promise<boolean> {
   };
 
   if (env.MAIL_DRY_RUN === 'true') {
-    console.log('[MAIL_DRY_RUN] Wiadomość NIE została wysłana:\n' + JSON.stringify(email, null, 2));
+    // Tryb demo: nic nie wysyłamy i NIE zapisujemy danych osobowych w logach –
+    // tylko tyle, ile trzeba, żeby było widać, że formularz działa.
+    console.log(
+      `[MAIL_DRY_RUN] Wiadomość przyjęta, nie wysłana. Usługa: ${data.service}, ` +
+        `kontakt: ${data.contactType}, długość treści: ${data.message.length} znaków.`,
+    );
     return true;
   }
   if (!env.RESEND_API_KEY || !env.CONTACT_TO_EMAIL) {

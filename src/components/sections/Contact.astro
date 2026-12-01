@@ -137,6 +137,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         <!-- Cloudflare Turnstile: skrypt ładuje się dopiero, gdy formularz zbliża się do ekranu -->
         <div class="turnstile" data-turnstile data-sitekey={turnstileSiteKey}></div>
         <p class="small muted">{contact.form.turnstileNote}</p>
+        {site.demo.enabled && <p class="small contact__demo-note">{contact.form.demoNote}</p>}
 
         <button class="btn contact__submit" type="submit" data-submit-label={contact.form.submit} data-sending-label={contact.form.sending}>
           <span data-submit-text>{contact.form.submit}</span> <span class="btn__arrow" aria-hidden="true">→</span>
@@ -301,6 +302,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     padding: var(--space-s);
     border-left: 3px solid var(--color-accent);
     background: var(--color-bg);
+  }
+  .contact__demo-note {
+    padding: var(--space-2xs) var(--space-xs);
+    border: 1px solid currentColor;
   }
   .contact__status.is-error {
     border-left-color: #a3261b;
