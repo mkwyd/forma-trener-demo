@@ -1,0 +1,66 @@
+---
+import { process } from '../../data/site';
+import SectionHead from '../ui/SectionHead.astro';
+---
+
+<section class="section process" id="wspolpraca" aria-labelledby="process-title">
+  <div class="container">
+    <SectionHead number={process.number} label={process.label} />
+    <h2 id="process-title" class="process__title" data-reveal>{process.title}</h2>
+
+    <ol class="process__steps" role="list">
+      {
+        process.steps.map((step, i) => (
+          <li class="process__step" data-reveal data-reveal-delay={i}>
+            <span class="process__num display" aria-hidden="true">
+              {i + 1}
+            </span>
+            <h3 class="process__name">{step.title}</h3>
+            <p class="muted">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process__title {
+    max-width: 18ch;
+    margin-bottom: var(--space-2xl);
+  }
+  .process__steps {
+    display: grid;
+    gap: var(--space-xl) var(--gutter);
+    counter-reset: step;
+  }
+  .process__step {
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--color-ink);
+  }
+  .process__num {
+    display: block;
+    font-size: var(--step-5);
+    line-height: 1;
+    font-style: italic;
+    color: var(--color-accent);
+    margin-bottom: var(--space-s);
+  }
+  .process__name {
+    margin-bottom: var(--space-2xs);
+  }
+  @media (min-width: 48rem) {
+    .process__steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .process__steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    /* Schodkowe przesunięcie kroków – subtelna asymetria */
+    .process__step:nth-child(2) { margin-top: var(--space-xl); }
+    .process__step:nth-child(3) { margin-top: calc(var(--space-xl) * 2); }
+    .process__step:nth-child(4) { margin-top: calc(var(--space-xl) * 3); }
+  }
+</style>

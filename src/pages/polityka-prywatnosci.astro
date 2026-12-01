@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, privacy, photoCredits } from '../data/site';
+import { external } from '../lib/format';
+---
+
+<Base title={`${privacy.title} – ${site.business.brand}`} description={`${privacy.title} strony ${site.business.name}.`}>
+  <article class="section">
+    <div class="container legal">
+      <p class="eyebrow muted">Aktualizacja: {privacy.updated}</p>
+      <h1 class="legal__title">{privacy.title}</h1>
+
+      {
+        privacy.sections.map((s) => (
+          <section class="legal__section">
+            <h2 class="legal__h2">{s.heading}</h2>
+            <div class="prose">
+              {s.body.map((p) => <p>{p}</p>)}
+            </div>
+          </section>
+        ))
+      }
+
+      <section class="legal__section">
+        <h2 class="legal__h2">Zdjęcia</h2>
+        <div class="prose">
+          <p>Zdjęcia pochodzą z serwisu Unsplash (licencja Unsplash). Autorzy:</p>
+          <ul>
+            {
+              photoCredits.map((c) => (
+                <li>
+                  <a class="link" href={c.href} {...external}>{c.author}</a> – {c.file}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .legal {
+    max-width: 50rem;
+  }
+  .legal__title {
+    font-size: var(--step-4);
+    margin: var(--space-s) 0 var(--space-2xl);
+  }
+  .legal__section {
+    padding-block: var(--space-l);
+    border-top: var(--line);
+  }
+  .legal__h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-s);
+  }
+  .legal ul {
+    padding-left: 1.2em;
+  }
+</style>

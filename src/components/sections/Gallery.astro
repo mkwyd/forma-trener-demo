@@ -1,0 +1,197 @@
+---
+/**
+ * Galeria studia: asymetryczna siatka + lightbox na natywnym <dialog>.
+ * Każde zdjęcie to zwykły link do dużej wersji – bez JS też działa (otwiera obraz).
+ * Z JS (scripts/lightbox.ts) link otwiera okno z poprzednim/następnym, sterowane klawiaturą.
+ */
+import { Picture, getImage } from 'astro:assets';
+import { gallery } from '../../data/site';
+import { img } from '../../lib/images';
+import SectionHead from '../ui/SectionHead.astro';
+
+const items = await Promise.all(
+  gallery.images.map(async (image) => {
+    const src = img(image.src);
+    const full = await getImage({ src, width: 1800, format: 'webp' });
+    return { ...image, src, full: full.src };
+  }),
+);
+---
+
+<section class="section gallery" id="studio" aria-labelledby="gallery-title">
+  <div class="container">
+    <SectionHead number={gallery.number} label={gallery.label} />
+    <div class="gallery__intro">
+      <h2 id="gallery-title" data-reveal>{gallery.title}</h2>
+      <p class="muted" data-reveal>{gallery.text}</p>
+    </div>
+
+    <ul class="gallery__grid" role="list" data-gallery>
+      {
+        items.map((item, i) => (
+          <li class={`gallery__item gallery__item--${i + 1}`} data-reveal>
+            <a href={item.full} class="gallery__link" data-gallery-item data-alt={item.alt}>
+              <Picture
+                src={item.src}
+                alt={item.alt}
+                formats={['avif', 'webp']}
+                widths={[400, 700, 1000]}
+                sizes="(min-width: 64rem) 50vw, 50vw"
+              />
+              <span class="visually-hidden">– powiększ zdjęcie</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <dialog class="lightbox" aria-label="Podgląd zdjęcia" data-lightbox>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" alt="" data-lightbox-img />
+      <figcaption class="lightbox__caption small">
+        <span data-lightbox-caption></span>
+        <span class="lightbox__count tabular" data-lightbox-count></span>
+      </figcaption>
+    </figure>
+    <button class="lightbox__btn lightbox__close" type="button" data-lightbox-close aria-label="Zamknij">✕</button>
+    <button class="lightbox__btn lightbox__prev" type="button" data-lightbox-prev aria-label="Poprzednie zdjęcie">←</button>
+    <button class="lightbox__btn lightbox__next" type="button" data-lightbox-next aria-label="Następne zdjęcie">→</button>
+  </dialog>
+</section>
+
+<script>
+  import '../../scripts/lightbox.ts';
+</script>
+
+<style>
+  .gallery__intro {
+    display: grid;
+    gap: var(--space-m);
+    margin-bottom: var(--space-xl);
+  }
+  .gallery__intro h2 {
+    max-width: 14ch;
+  }
+  .gallery__intro p {
+    max-width: var(--measure);
+  }
+  .gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 9rem;
+    gap: var(--space-2xs);
+  }
+  .gallery__item--1 {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .gallery__item:nth-child(n + 4) {
+    grid-row: span 2;
+  }
+  .gallery__link {
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    background: var(--color-bg-alt);
+  }
+  .gallery__link :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .gallery__link:hover :global(img),
+  .gallery__link:focus-visible :global(img) {
+    transform: scale(1.03);
+  }
+
+  @media (min-width: 64rem) {
+    .gallery__intro {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+    .gallery__grid {
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: clamp(9rem, 12vw, 15rem);
+      gap: var(--space-s);
+    }
+    .gallery__item--1 { grid-column: 1 / 8; grid-row: 1 / 3; }
+    .gallery__item--2 { grid-column: 8 / 13; grid-row: 1 / 2; }
+    .gallery__item--3 { grid-column: 8 / 13; grid-row: 2 / 3; }
+    .gallery__item--4 { grid-column: 1 / 5; grid-row: 3 / 5; }
+    .gallery__item--5 { grid-column: 5 / 9; grid-row: 3 / 5; }
+    .gallery__item--6 { grid-column: 9 / 13; grid-row: 3 / 5; }
+  }
+
+  /* --- Lightbox --- */
+  .lightbox {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: var(--space-xl) var(--gutter);
+    border: 0;
+    background: rgb(15 15 14 / 0.96);
+    color: #f3efe7;
+  }
+  .lightbox::backdrop {
+    background: rgb(15 15 14 / 0.6);
+  }
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+  .lightbox__figure {
+    display: grid;
+    gap: var(--space-s);
+    max-width: 100%;
+    max-height: 100%;
+  }
+  .lightbox__img {
+    max-width: min(100%, 1400px);
+    max-height: calc(100vh - 9rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .lightbox__caption {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-m);
+    color: #b4afa4;
+  }
+  .lightbox__btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid rgb(243 239 231 / 0.35);
+    border-radius: var(--radius);
+    background: transparent;
+    color: inherit;
+    font-size: 1.1rem;
+  }
+  .lightbox__btn:hover {
+    background: rgb(243 239 231 / 0.12);
+  }
+  .lightbox__btn:focus-visible {
+    outline-color: #f3efe7;
+  }
+  .lightbox__close { top: var(--space-s); right: var(--gutter); }
+  .lightbox__prev { bottom: var(--space-s); left: var(--gutter); }
+  .lightbox__next { bottom: var(--space-s); right: var(--gutter); }
+  @media (min-width: 64rem) {
+    .lightbox {
+      padding-inline: calc(var(--gutter) + 4rem);
+    }
+    .lightbox__prev,
+    .lightbox__next {
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+    }
+  }
+</style>

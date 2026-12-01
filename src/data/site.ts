@@ -136,7 +136,7 @@ export const hero = {
   primaryCta: { label: 'Umów konsultację', href: '#kontakt' },
   secondaryCta: { label: 'Zobacz ofertę', href: '#oferta' },
   facts: ['Studio na Mokotowie', 'Treningi online', 'Od 2014 roku'],
-  image: { src: 'hero.jpg', alt: 'Trener podczas treningu siłowego w studiu' },
+  image: { src: 'hero.jpg', alt: 'Podopieczna wykonuje martwy ciąg ze sztangą, trener obserwuje technikę' },
 };
 
 export const about = {
@@ -160,7 +160,7 @@ export const about = {
     { value: 38, suffix: '', label: 'ukończonych maratonów i triathlonów' },
   ],
   statsNote: 'Liczby przykładowe.',
-  image: { src: 'about.jpg', alt: 'Michał Nowak w studiu treningowym' },
+  image: { src: 'about.jpg', alt: 'Trener omawia z podopieczną wyniki na tablecie' },
 };
 
 export const offer = {
@@ -345,14 +345,23 @@ export const gallery = {
   text: 'Jedna sala, nigdy więcej niż dwie osoby naraz. Wolne ciężary, stojaki, wioślarz i rower – wszystko, czego potrzeba, bez tłumu i kolejek do sprzętu.',
   // Pliki z src/assets/images/gallery/
   images: [
-    { src: 'gallery/01.jpg', alt: 'Stojak do przysiadów i sztanga w studiu' },
-    { src: 'gallery/02.jpg', alt: 'Hantle ułożone na stojaku' },
-    { src: 'gallery/03.jpg', alt: 'Trening z kettlebell' },
-    { src: 'gallery/04.jpg', alt: 'Ćwiczenia mobilności na macie' },
-    { src: 'gallery/05.jpg', alt: 'Bieg w parku podczas treningu biegowego' },
-    { src: 'gallery/06.jpg', alt: 'Trening na wioślarzu' },
+    { src: 'gallery/01.jpg', alt: 'Ćwiczenia brzucha na macie pod okiem trenera' },
+    { src: 'gallery/02.jpg', alt: 'Pompki z asekuracją trenerki' },
+    { src: 'gallery/03.jpg', alt: 'Wybór hantli ze stojaka' },
+    { src: 'gallery/04.jpg', alt: 'Sztanga z czerwonymi talerzami przed martwym ciągiem' },
+    { src: 'gallery/05.jpg', alt: 'Wiosłowanie hantlą w opadzie tułowia' },
+    { src: 'gallery/06.jpg', alt: 'Zakładanie talerza na sztangę' },
   ],
 };
+
+/**
+ * Źródła zdjęć (licencja Unsplash – darmowe użycie komercyjne, bez obowiązku podpisu,
+ * ale podajemy autorów z szacunku i dla porządku). Wyświetlane w polityce prywatności i README.
+ */
+export const photoCredits = [
+  { file: 'hero.jpg, about.jpg, gallery/01–02', author: 'Vitaly Gariev', href: 'https://unsplash.com/@silverkblack' },
+  { file: 'gallery/03–06', author: 'Jakub Klucký', href: 'https://unsplash.com/@jakubklucky' },
+];
 
 export const faq = {
   number: '08',
@@ -396,8 +405,8 @@ export const contact = {
   form: {
     // Lista usług w polu wyboru (bierze nazwy z oferty + opcja „nie wiem”).
     serviceOptions: [...offer.services.map((s) => s.name), 'Jeszcze nie wiem'],
-    consent:
-      'Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na wiadomość, zgodnie z polityką prywatności.',
+    consent: 'Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na wiadomość, zgodnie z',
+    consentLink: 'polityką prywatności',
     submit: 'Wyślij wiadomość',
     success: 'Dziękuję! Wiadomość dotarła – odezwę się w ciągu jednego dnia roboczego.',
     error: 'Nie udało się wysłać wiadomości. Spróbuj ponownie albo zadzwoń.',
@@ -407,4 +416,65 @@ export const contact = {
 export const footer = {
   tagline: 'Trening personalny na Mokotowie i online.',
   privacyLabel: 'Polityka prywatności',
+};
+
+/** Przyklejony pasek na dole ekranu (tylko telefon). */
+export const stickyBar = {
+  call: 'Zadzwoń',
+  book: 'Umów konsultację',
+};
+
+export const notFound = {
+  title: 'Tej strony nie ma',
+  text: 'Link mógł się zmienić albo strona została usunięta. Wróć na stronę główną – tam jest wszystko, czego potrzebujesz.',
+  back: 'Wróć na stronę główną',
+};
+
+/**
+ * Polityka prywatności. Szablon – przy prawdziwym kliencie trzeba ją
+ * dopasować (administrator, dostawcy usług) i najlepiej skonsultować z prawnikiem.
+ */
+export const privacy = {
+  title: 'Polityka prywatności',
+  updated: '30 listopada 2026',
+  sections: [
+    {
+      heading: 'Kto jest administratorem danych',
+      body: [
+        `Administratorem danych jest ${site.business.name}${site.demo.enabled ? ' (firma fikcyjna, dane przykładowe)' : ''}, ${site.business.street}, ${site.business.postalCode} ${site.business.city}, NIP ${site.business.nip}, e-mail: ${site.business.email}.`,
+      ],
+    },
+    {
+      heading: 'Jakie dane zbieramy i po co',
+      body: [
+        'Jedyne dane, które zbiera ta strona, to dane wpisane w formularz kontaktowy: imię, adres e-mail lub numer telefonu, wybrana usługa i treść wiadomości. Używamy ich wyłącznie po to, żeby odpowiedzieć na Twoją wiadomość.',
+        'Podstawą przetwarzania jest Twoja zgoda (art. 6 ust. 1 lit. a RODO), którą wyrażasz, zaznaczając pole w formularzu. Możesz ją w każdej chwili wycofać, pisząc na adres e-mail podany wyżej.',
+      ],
+    },
+    {
+      heading: 'Jak długo przechowujemy dane',
+      body: [
+        'Wiadomość przechowujemy w skrzynce e-mail do czasu zakończenia rozmowy, nie dłużej niż 12 miesięcy. Jeśli zostaniesz klientem, dane będą przetwarzane na podstawie umowy o świadczenie usług.',
+      ],
+    },
+    {
+      heading: 'Komu przekazujemy dane',
+      body: [
+        'Strona działa na infrastrukturze Cloudflare (hosting i ochrona formularza przed spamem – Cloudflare Turnstile). Wiadomości z formularza są dostarczane e-mailem przez usługę Resend. Te firmy przetwarzają dane wyłącznie na nasze zlecenie. Nie sprzedajemy ani nie udostępniamy danych w celach marketingowych.',
+        'Ochrona przed spamem może tymczasowo przetwarzać adres IP i informacje techniczne o przeglądarce, żeby odróżnić człowieka od bota. Do ograniczania liczby wysyłek przechowujemy przez maksymalnie godzinę jednokierunkowy skrót (hash) adresu IP – nie da się z niego odtworzyć adresu.',
+      ],
+    },
+    {
+      heading: 'Ciasteczka i analityka',
+      body: [
+        'Ta strona nie używa ciasteczek śledzących, narzędzi analitycznych ani reklamowych. Mapa nie jest osadzona z Google – link „Otwórz w Google Maps” prowadzi do zewnętrznej strony dopiero po kliknięciu.',
+      ],
+    },
+    {
+      heading: 'Twoje prawa',
+      body: [
+        'Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz wycofania zgody. Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (PUODO).',
+      ],
+    },
+  ],
 };

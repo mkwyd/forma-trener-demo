@@ -1,0 +1,86 @@
+---
+/**
+ * Opinie: pierwsza jako duży cytat, reszta w siatce pod spodem.
+ * Siatka zamiast karuzeli – wszystko widać od razu, zero JS, lepsza dostępność.
+ */
+import { testimonials } from '../../data/site';
+import SectionHead from '../ui/SectionHead.astro';
+
+const [featured, ...rest] = testimonials.items;
+---
+
+<section class="section testimonials" id="opinie" aria-labelledby="testimonials-title">
+  <div class="container">
+    <SectionHead number={testimonials.number} label={testimonials.label} />
+    <h2 id="testimonials-title" class="visually-hidden">{testimonials.title}</h2>
+    <p class="small testimonials__badge">{testimonials.disclaimer}</p>
+
+    {
+      featured && (
+        <figure class="testimonials__featured" data-reveal>
+          <blockquote class="testimonials__big display">
+            <p>„{featured.text}”</p>
+          </blockquote>
+          <figcaption class="testimonials__author">
+            <strong>{featured.author}</strong> <span class="muted">· {featured.detail}</span>
+          </figcaption>
+        </figure>
+      )
+    }
+
+    <ul class="testimonials__grid" role="list">
+      {
+        rest.map((t, i) => (
+          <li data-reveal data-reveal-delay={i}>
+            <figure>
+              <blockquote>
+                <p>„{t.text}”</p>
+              </blockquote>
+              <figcaption class="testimonials__author small">
+                <strong>{t.author}</strong> <span class="muted">· {t.detail}</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .testimonials__featured {
+    max-width: 62rem;
+    margin-bottom: var(--space-2xl);
+  }
+  .testimonials__big {
+    font-size: var(--step-3);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+  .testimonials__author {
+    margin-top: var(--space-m);
+  }
+  .testimonials__grid {
+    display: grid;
+    gap: var(--space-l) var(--gutter);
+  }
+  .testimonials__grid li {
+    padding-top: var(--space-s);
+    border-top: var(--line);
+  }
+  .testimonials__badge {
+    display: inline-block;
+    margin-bottom: var(--space-xl);
+    padding: var(--space-3xs) var(--space-xs);
+    border: 1px solid currentColor;
+  }
+  @media (min-width: 64rem) {
+    .testimonials__featured {
+      margin-left: calc(100% / 12);
+    }
+    .testimonials__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

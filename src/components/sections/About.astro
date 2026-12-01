@@ -1,0 +1,129 @@
+---
+import { Picture } from 'astro:assets';
+import { about } from '../../data/site';
+import { img } from '../../lib/images';
+import SectionHead from '../ui/SectionHead.astro';
+---
+
+<section class="section about" id="o-mnie" aria-labelledby="about-title">
+  <div class="container">
+    <SectionHead number={about.number} label={about.label} />
+
+    <div class="about__grid">
+      <h2 id="about-title" class="about__title" data-reveal>{about.title}</h2>
+
+      <div class="about__media" data-reveal>
+        <Picture
+          src={img(about.image.src)}
+          alt={about.image.alt}
+          formats={['avif', 'webp']}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 64rem) 40vw, 100vw"
+          class="about__img"
+        />
+      </div>
+
+      <div class="about__body">
+        <div class="prose" data-reveal>
+          {about.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+
+        <h3 class="about__subtitle eyebrow" data-reveal>Kwalifikacje</h3>
+        <ul class="about__certs" role="list" data-reveal>
+          {about.certificates.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <dl class="about__stats">
+      {
+        about.stats.map((s) => (
+          <div class="about__stat" data-reveal>
+            <dt class="small muted">{s.label}</dt>
+            <dd class="about__value display tabular">
+              <span data-count={s.value}>{s.value}</span>
+              {s.suffix}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="small muted about__note">{about.statsNote}</p>
+  </div>
+</section>
+
+<style>
+  .about__grid {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  .about__title {
+    max-width: 16ch;
+  }
+  .about__media {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+  .about__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% 50%;
+  }
+  .about__subtitle {
+    font-family: var(--font-body);
+    margin: var(--space-xl) 0 var(--space-s);
+    color: var(--color-ink-muted);
+  }
+  .about__certs li {
+    padding-block: var(--space-xs);
+    border-top: var(--line);
+  }
+  .about__certs li:last-child {
+    border-bottom: var(--line);
+  }
+  .about__stats {
+    display: grid;
+    gap: var(--space-l);
+    margin-top: var(--space-2xl);
+  }
+  .about__stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-2xs);
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--color-ink);
+  }
+  .about__value {
+    font-size: var(--step-5);
+    line-height: 0.9;
+  }
+  .about__note {
+    margin-top: var(--space-m);
+  }
+
+  @media (min-width: 48rem) {
+    .about__stats {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gutter);
+    }
+  }
+  @media (min-width: 64rem) {
+    .about__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+    }
+    .about__title {
+      grid-column: 1 / span 8;
+    }
+    .about__media {
+      grid-column: 1 / span 5;
+      grid-row: 2;
+    }
+    .about__body {
+      grid-column: 7 / -1;
+      grid-row: 2;
+      align-self: end;
+    }
+  }
+</style>

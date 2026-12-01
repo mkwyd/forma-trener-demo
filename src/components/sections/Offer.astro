@@ -1,0 +1,94 @@
+---
+/** Oferta jako lista w stylu edytorskim (wiersze oddzielone linią), a nie 4 identyczne karty. */
+import { offer } from '../../data/site';
+import SectionHead from '../ui/SectionHead.astro';
+---
+
+<section class="section section--alt offer" id="oferta" aria-labelledby="offer-title">
+  <div class="container">
+    <SectionHead number={offer.number} label={offer.label} />
+    <h2 id="offer-title" class="offer__title" data-reveal>{offer.title}</h2>
+
+    <ol class="offer__list" role="list">
+      {
+        offer.services.map((s, i) => (
+          <li class="offer__item" data-reveal>
+            <span class="offer__index display" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div class="offer__head">
+              <h3>{s.name}</h3>
+              <p class="offer__for">{s.forWho}</p>
+            </div>
+            <p class="offer__desc muted">{s.description}</p>
+            <ul class="offer__includes small" role="list" aria-label="W cenie">
+              {s.includes.map((x) => <li>{x}</li>)}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .offer__title {
+    max-width: 14ch;
+    margin-bottom: var(--space-2xl);
+  }
+  .offer__item {
+    display: grid;
+    gap: var(--space-s);
+    padding-block: var(--space-l);
+    border-top: var(--line);
+  }
+  .offer__item:last-child {
+    border-bottom: var(--line);
+  }
+  .offer__index {
+    font-style: italic;
+    font-size: var(--step-1);
+    color: var(--color-accent);
+  }
+  .offer__for {
+    margin-top: var(--space-2xs);
+    font-weight: 500;
+  }
+  .offer__includes li {
+    padding-left: 1.1em;
+    position: relative;
+  }
+  .offer__includes li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 0.5em;
+    height: 1px;
+    background: var(--color-accent);
+  }
+  .offer__includes li + li {
+    margin-top: var(--space-3xs);
+  }
+
+  @media (min-width: 64rem) {
+    .offer__item {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: start;
+      padding-block: var(--space-xl);
+    }
+    .offer__index {
+      grid-column: 1;
+    }
+    .offer__head {
+      grid-column: 2 / span 4;
+    }
+    .offer__desc {
+      grid-column: 6 / span 4;
+    }
+    .offer__includes {
+      grid-column: 10 / -1;
+    }
+  }
+</style>

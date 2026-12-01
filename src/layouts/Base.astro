@@ -1,9 +1,13 @@
 ---
 /**
- * Bazowy layout: <head> (SEO, Open Graph), pasek „strona demo”, slot na treść.
- * Fonty, tokeny, JSON-LD i favicony dojdą w kolejnych etapach.
+ * Bazowy layout wszystkich podstron: <head> (SEO, Open Graph), pasek „strona demo”,
+ * nagłówek, stopka i przyklejony pasek kontaktu na telefonie.
+ * JSON-LD i favicony dojdą w etapie SEO.
  */
 import { site } from '../data/site';
+import Header from '../components/ui/Header.astro';
+import Footer from '../components/ui/Footer.astro';
+import StickyCall from '../components/ui/StickyCall.astro';
 import '../styles/fonts.css';
 import '../styles/global.css';
 
@@ -28,6 +32,13 @@ const ogImage = new URL(site.seo.ogImage, site.url).href;
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content={site.theme.colors.bg} />
+
+    <!--
+      Jedyny skrypt wpisany w HTML: oznacza, że JS działa, zanim strona się narysuje
+      (inaczej menu mobilne „mignęłoby” w wersji bez JS). Jego skrót (hash) dopiszemy do CSP.
+    -->
+    <script is:inline>document.documentElement.classList.add('js')</script>
 
     <!-- Kolory i fonty z site.ts (generowane przez src/pages/theme.css.ts) -->
     <link rel="stylesheet" href="/theme.css" />
@@ -53,6 +64,11 @@ const ogImage = new URL(site.seo.ogImage, site.url).href;
         </p>
       )
     }
-    <slot />
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <StickyCall />
   </body>
 </html>

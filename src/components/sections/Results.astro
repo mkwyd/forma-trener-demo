@@ -1,0 +1,117 @@
+---
+import { results } from '../../data/site';
+import SectionHead from '../ui/SectionHead.astro';
+---
+
+<section class="section section--dark results" id="efekty" aria-labelledby="results-title">
+  <div class="container">
+    <SectionHead number={results.number} label={results.label} />
+    <div class="results__intro">
+      <h2 id="results-title" data-reveal>{results.title}</h2>
+      <p class="results__disclaimer small" data-reveal>{results.disclaimer}</p>
+    </div>
+
+    <ul class="results__list" role="list">
+      {
+        results.items.map((r, i) => (
+          <li class="results__item" data-reveal data-reveal-delay={i}>
+            <p class="eyebrow muted">
+              {r.goal} · {r.duration}
+            </p>
+            <h3 class="results__name">{r.name}</h3>
+            <table class="results__table">
+              <caption class="visually-hidden">Wyniki: {r.name}</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="visually-hidden">Parametr</th>
+                  <th scope="col">Przed</th>
+                  <th scope="col">Po</th>
+                </tr>
+              </thead>
+              <tbody>
+                {r.metrics.map((m) => (
+                  <tr>
+                    <th scope="row">{m.label}</th>
+                    <td class="tabular muted">{m.before}</td>
+                    <td class="tabular results__after">{m.after}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <blockquote class="results__quote display">„{r.quote}”</blockquote>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .results__intro {
+    display: grid;
+    gap: var(--space-m);
+    margin-bottom: var(--space-2xl);
+  }
+  .results__intro h2 {
+    max-width: 16ch;
+  }
+  .results__disclaimer {
+    display: inline-block;
+    justify-self: start;
+    padding: var(--space-3xs) var(--space-xs);
+    border: 1px solid currentColor;
+  }
+  .results__list {
+    display: grid;
+    gap: var(--space-xl) var(--gutter);
+  }
+  .results__item {
+    padding-top: var(--space-m);
+    border-top: var(--line);
+  }
+  .results__name {
+    margin: var(--space-2xs) 0 var(--space-m);
+  }
+  .results__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+  }
+  .results__table th,
+  .results__table td {
+    padding: var(--space-2xs) 0;
+    border-bottom: var(--line);
+    text-align: left;
+    font-weight: 400;
+  }
+  .results__table thead th {
+    color: var(--color-ink-muted);
+  }
+  .results__table td {
+    text-align: right;
+  }
+  .results__table thead th:not(:first-child) {
+    text-align: right;
+  }
+  .results__after {
+    font-weight: 600;
+  }
+  .results__quote {
+    margin-top: var(--space-m);
+    font-style: italic;
+    font-size: var(--step-1);
+    line-height: 1.35;
+  }
+  @media (min-width: 64rem) {
+    .results__intro {
+      grid-template-columns: 2fr 1fr;
+      align-items: end;
+    }
+    .results__disclaimer {
+      justify-self: end;
+    }
+    .results__list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

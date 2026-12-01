@@ -1,0 +1,13 @@
+---
+/** Nagłówek sekcji w stylu edytorskim: cienka linia, numer kursywą, etykieta. */
+interface Props {
+  number: string;
+  label: string;
+}
+const { number, label } = Astro.props;
+---
+
+<div class="section-head" data-reveal>
+  <span class="section-head__num" aria-hidden="true">{number}</span>
+  <span class="eyebrow">{label}</span>
+</div>

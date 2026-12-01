@@ -1,0 +1,135 @@
+---
+/**
+ * Cennik – tylko informacyjny. Ceny są zwykłym tekstem w HTML, nic się tu nie kupuje,
+ * więc „zmiana ceny w przeglądarce” niczego nie daje (patrz README: bezpieczeństwo).
+ */
+import { pricing } from '../../data/site';
+import { price } from '../../lib/format';
+import SectionHead from '../ui/SectionHead.astro';
+---
+
+<section class="section section--alt pricing" id="cennik" aria-labelledby="pricing-title">
+  <div class="container">
+    <SectionHead number={pricing.number} label={pricing.label} />
+    <h2 id="pricing-title" class="pricing__title" data-reveal>{pricing.title}</h2>
+
+    <ul class="pricing__plans" role="list">
+      {
+        pricing.plans.map((plan, i) => (
+          <li class:list={['pricing__plan', { 'is-featured': plan.featured }]} data-reveal data-reveal-delay={i}>
+            {plan.featured && <p class="pricing__badge eyebrow">{plan.badge}</p>}
+            <h3 class="pricing__name">{plan.name}</h3>
+            <p class="pricing__price">
+              <span class="pricing__amount display tabular">{price(plan.price)}</span>
+              <span class="pricing__unit">{plan.unit}</span>
+            </p>
+            <p class="pricing__period small">{plan.period}</p>
+            <ul class="pricing__features small" role="list">
+              {plan.features.map((f) => <li>{f}</li>)}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="pricing__footer">
+      <p>{pricing.extras}</p>
+      <p class="small muted">{pricing.note}</p>
+      <a class="btn" href="#kontakt">Zapytaj o termin <span class="btn__arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing__title {
+    max-width: 16ch;
+    margin-bottom: var(--space-2xl);
+  }
+  .pricing__plans {
+    display: grid;
+    border-top: 1px solid var(--color-ink);
+  }
+  .pricing__plan {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-l) 0;
+    border-bottom: var(--line);
+  }
+  .pricing__plan.is-featured {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    padding-inline: var(--space-m);
+    margin-inline: calc(var(--space-m) * -1);
+    border-bottom-color: var(--color-accent);
+  }
+  .pricing__badge {
+    margin-bottom: var(--space-s);
+  }
+  .pricing__name {
+    font-size: var(--step-1);
+    font-family: var(--font-body);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .pricing__price {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2xs);
+    margin-top: var(--space-m);
+  }
+  .pricing__amount {
+    font-size: var(--step-4);
+    line-height: 1;
+  }
+  .pricing__period {
+    opacity: 0.75;
+    margin-top: var(--space-3xs);
+  }
+  .pricing__features {
+    margin-top: var(--space-m);
+  }
+  .pricing__features li {
+    padding-block: var(--space-2xs);
+    border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  }
+  .pricing__footer {
+    display: grid;
+    gap: var(--space-s);
+    justify-items: start;
+    max-width: 44rem;
+    margin-top: var(--space-xl);
+  }
+
+  @media (min-width: 48rem) {
+    .pricing__plans {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .pricing__plan {
+      padding-inline: var(--space-m);
+    }
+    .pricing__plan.is-featured {
+      margin-inline: 0;
+    }
+  }
+  @media (min-width: 64rem) {
+    .pricing__plans {
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: var(--line);
+    }
+    .pricing__plan {
+      border-bottom: 0;
+      border-left: var(--line);
+      padding-block: var(--space-xl);
+    }
+    .pricing__plan:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    /* Wyróżniony pakiet lekko „wystaje” ponad pozostałe */
+    .pricing__plan.is-featured {
+      margin-top: calc(var(--space-l) * -1);
+      padding-top: calc(var(--space-xl) + var(--space-l));
+      border-left-color: var(--color-accent);
+    }
+  }
+</style>

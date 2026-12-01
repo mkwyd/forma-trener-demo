@@ -1,0 +1,189 @@
+---
+/**
+ * Nagłówek: logo, menu, przycisk „Umów konsultację”.
+ * Na telefonie menu chowa się pod przyciskiem (hamburger) – obsługa w scripts/nav.ts.
+ * Bez JS menu nadal działa: przycisk jest ukryty, a linki widoczne pod logo (progressive enhancement).
+ */
+import { site, hero } from '../../data/site';
+---
+
+<header class="header" data-header>
+  <div class="container header__inner">
+    <a class="header__brand" href="/" aria-label={`${site.business.brand} – strona główna`}>
+      <span class="header__logo">{site.business.brand}</span>
+      <span class="header__person small muted">{site.business.person}</span>
+    </a>
+
+    <button
+      class="header__toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="main-nav"
+      data-nav-toggle
+      hidden
+    >
+      <span class="header__toggle-label">Menu</span>
+      <span class="header__toggle-icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+
+    <nav class="header__nav" id="main-nav" aria-label="Główna nawigacja" data-nav>
+      <ul role="list" class="header__list">
+        {
+          site.nav.map((item) => (
+            <li>
+              <a class="link" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn header__cta" href={`/${hero.primaryCta.href}`}>{hero.primaryCta.label}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import '../../scripts/nav.ts';
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-bg);
+    border-bottom: var(--line);
+  }
+  .header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-l);
+    min-height: 4rem;
+    padding-block: var(--space-2xs);
+  }
+  .header__brand {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+    text-decoration: none;
+  }
+  .header__logo {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+  .header__person {
+    display: none;
+  }
+  @media (min-width: 30rem) {
+    .header__person {
+      display: inline;
+    }
+  }
+
+  /* --- Hamburger (widoczny tylko z JS i tylko na mniejszych ekranach) --- */
+  .header__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 2.75rem;
+    padding: 0 var(--space-2xs);
+    background: none;
+    border: 0;
+    font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .header__toggle[hidden] {
+    display: none;
+  }
+  .header__toggle-icon {
+    display: grid;
+    gap: 6px;
+    width: 22px;
+  }
+  .header__toggle-icon span {
+    height: 1.5px;
+    background: currentColor;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .header__toggle[aria-expanded='true'] .header__toggle-icon span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+  .header__toggle[aria-expanded='true'] .header__toggle-icon span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+
+  /* --- Menu: telefon --- */
+  .header__nav {
+    flex-basis: 100%;
+  }
+  .header__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+    font-size: var(--step--1);
+  }
+  .header__cta {
+    display: none;
+  }
+  /* Z JS: menu jako rozwijany panel na pełną szerokość */
+  :global(.js) .header__nav {
+    display: none;
+    padding-block: var(--space-l) var(--space-xl);
+  }
+  :global(.js) .header__nav.is-open {
+    display: block;
+  }
+  :global(.js) .header__list {
+    flex-direction: column;
+    gap: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+  }
+  :global(.js) .header__list a {
+    display: block;
+    padding-block: var(--space-2xs);
+  }
+  :global(.js) .header__nav.is-open .header__cta {
+    display: inline-flex;
+    margin-top: var(--space-l);
+  }
+
+  /* --- Menu: komputer --- */
+  @media (min-width: 64rem) {
+    .header__toggle {
+      display: none !important;
+    }
+    .header__nav,
+    :global(.js) .header__nav {
+      display: flex;
+      flex-basis: auto;
+      align-items: center;
+      gap: var(--space-l);
+      padding: 0;
+    }
+    .header__list,
+    :global(.js) .header__list {
+      flex-direction: row;
+      gap: var(--space-l);
+      font-family: var(--font-body);
+      font-size: var(--step--1);
+    }
+    :global(.js) .header__list a {
+      padding: 0;
+    }
+    .header__cta,
+    :global(.js) .header__nav .header__cta {
+      display: inline-flex;
+      margin: 0;
+      min-height: 2.75rem;
+      font-size: var(--step--1);
+    }
+  }
+</style>

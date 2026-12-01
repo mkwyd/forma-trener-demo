@@ -9,4 +9,10 @@ export default defineConfig({
     // Dzięki temu Content-Security-Policy może mieć style-src 'self' bez 'unsafe-inline'.
     inlineStylesheets: 'never',
   },
+  vite: {
+    build: {
+      // To samo dla skryptów: zawsze osobne pliki, żeby CSP nie musiało zezwalać na skrypty w HTML.
+      assetsInlineLimit: 0,
+    },
+  },
 });

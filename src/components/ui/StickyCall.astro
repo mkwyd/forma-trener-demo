@@ -1,0 +1,44 @@
+---
+/** Pasek przyklejony do dołu ekranu – tylko na telefonie. Najkrótsza droga do kontaktu. */
+import { site, stickyBar } from '../../data/site';
+import { telHref } from '../../lib/format';
+---
+
+<div class="sticky-call">
+  <a class="btn btn--outline sticky-call__btn" href={telHref(site.business.phone)}>{stickyBar.call}</a>
+  <a class="btn sticky-call__btn" href="/#kontakt">{stickyBar.book}</a>
+</div>
+
+<style>
+  .sticky-call {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--space-2xs);
+    padding: var(--space-2xs) var(--gutter);
+    padding-bottom: max(var(--space-2xs), env(safe-area-inset-bottom));
+    background: var(--color-bg);
+    border-top: var(--line);
+  }
+  .sticky-call__btn {
+    padding-inline: var(--space-s);
+    font-size: var(--step--1);
+  }
+  .sticky-call .btn--outline {
+    background: var(--color-bg);
+  }
+  /* Miejsce na pasek, żeby nie zasłaniał końca stopki */
+  :global(body) {
+    padding-bottom: 4.5rem;
+  }
+  @media (min-width: 48rem) {
+    .sticky-call {
+      display: none;
+    }
+    :global(body) {
+      padding-bottom: 0;
+    }
+  }
+</style>
