@@ -1,0 +1,2 @@
+# Przeglądarki i boty z przyzwyczajenia pytają o /favicon.ico – kierujemy je do PNG.
+/favicon.ico /favicon-32.png 301

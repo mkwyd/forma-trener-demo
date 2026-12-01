@@ -1,0 +1,14 @@
+{
+  "name": "FORMA – trener personalny",
+  "short_name": "FORMA",
+  "lang": "pl",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F3EFE7",
+  "theme_color": "#1F4D3A",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

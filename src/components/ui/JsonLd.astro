@@ -1,0 +1,59 @@
+---
+/**
+ * Dane strukturalne (JSON-LD) – opis firmy „dla Google”: nazwa, adres, telefon, godziny, ceny, FAQ.
+ * Dzięki nim wyszukiwarka może pokazać godziny otwarcia czy rozwinięte pytania w wynikach.
+ * <script type="application/ld+json"> to DANE, nie kod – przeglądarka go nie wykonuje,
+ * więc nie koliduje z Content-Security-Policy.
+ */
+import { site, faq, offer } from '../../data/site';
+
+const b = site.business;
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${site.url}/#business`,
+  name: b.name,
+  description: site.seo.description,
+  url: site.url,
+  image: new URL(site.seo.ogImage, site.url).href,
+  logo: new URL('/icon-512.png', site.url).href,
+  telephone: b.phone.replace(/\s/g, ''),
+  email: b.email,
+  priceRange: b.priceRange,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: b.street,
+    postalCode: b.postalCode,
+    addressLocality: b.city,
+    addressRegion: 'mazowieckie',
+    addressCountry: 'PL',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: b.geo.lat, longitude: b.geo.lng },
+  areaServed: [b.city, 'Online'],
+  openingHoursSpecification: b.hours
+    .filter((h) => h.dayOfWeek.length)
+    .map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.dayOfWeek, opens: h.opens, closes: h.closes })),
+  sameAs: b.socials.map((s) => s.href),
+  makesOffer: offer.services.map((s) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: s.name, description: s.description },
+  })),
+};
+
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+// JSON.stringify + zamiana „<” – żeby tekst w danych nigdy nie zamknął tagu </script>.
+const json = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json(business)} />
+<script type="application/ld+json" set:html={json(faqPage)} />

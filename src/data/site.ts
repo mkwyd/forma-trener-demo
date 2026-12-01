@@ -96,11 +96,19 @@ export const site = {
     /** Przybliżona lokalizacja do linku w Google Maps (środek Mokotowa). */
     geo: { lat: 52.1935, lng: 21.0262 },
     mapsQuery: 'Mokotów, Warszawa',
+    /** `days`/`time` – tekst na stronie; `dayOfWeek`/`opens`/`closes` – dla Google (JSON-LD). */
     hours: [
-      { days: 'Poniedziałek – piątek', time: '6:30 – 21:00' },
-      { days: 'Sobota', time: '8:00 – 14:00' },
-      { days: 'Niedziela', time: 'nieczynne' },
+      {
+        days: 'Poniedziałek – piątek',
+        time: '6:30 – 21:00',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '06:30',
+        closes: '21:00',
+      },
+      { days: 'Sobota', time: '8:00 – 14:00', dayOfWeek: ['Saturday'], opens: '08:00', closes: '14:00' },
+      { days: 'Niedziela', time: 'nieczynne', dayOfWeek: [] as string[], opens: '', closes: '' },
     ],
+    priceRange: '150–2040 zł',
     socials: [
       { label: 'Instagram', href: 'https://www.instagram.com/' },
       { label: 'Facebook', href: 'https://www.facebook.com/' },

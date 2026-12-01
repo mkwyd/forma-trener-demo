@@ -8,6 +8,7 @@ import { site } from '../data/site';
 import Header from '../components/ui/Header.astro';
 import Footer from '../components/ui/Footer.astro';
 import StickyCall from '../components/ui/StickyCall.astro';
+import JsonLd from '../components/ui/JsonLd.astro';
 import '../styles/fonts.css';
 import '../styles/global.css';
 
@@ -15,10 +16,19 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** Dane strukturalne firmy – tylko na stronie głównej. */
+  structuredData?: boolean;
 }
 
-const { title = site.seo.title, description = site.seo.description, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, site.url).href;
+const {
+  title = site.seo.title,
+  description = site.seo.description,
+  noindex = false,
+  structuredData = false,
+} = Astro.props;
+// Cloudflare serwuje /polityka-prywatnosci.html pod adresem /polityka-prywatnosci – canonical bez „.html”.
+const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, '') || '/';
+const canonical = new URL(cleanPath, site.url).href;
 const ogImage = new URL(site.seo.ogImage, site.url).href;
 ---
 
@@ -31,7 +41,9 @@ const ogImage = new URL(site.seo.ogImage, site.url).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content={site.theme.colors.bg} />
 
     <!--
@@ -53,7 +65,11 @@ const ogImage = new URL(site.seo.ogImage, site.url).href;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.business.name} – ${site.business.district}, ${site.business.city}`} />
     <meta name="twitter:card" content="summary_large_image" />
+    {structuredData && <JsonLd />}
   </head>
   <body>
     <a class="skip-link" href="#main">Przejdź do treści</a>

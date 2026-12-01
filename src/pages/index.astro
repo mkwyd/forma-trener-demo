@@ -30,7 +30,7 @@ const components: Record<SectionId, (props: Record<string, never>) => unknown> =
 };
 ---
 
-<Base>
+<Base structuredData>
   {
     site.sections.map((id) => {
       const Section = components[id];
