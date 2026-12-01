@@ -4,7 +4,7 @@
  * bot albo ktoś z narzędziami deweloperskimi wyśle nam cokolwiek, z pominięciem HTML.
  * Dlatego tutaj sprawdzamy wszystko jeszcze raz i niczemu nie ufamy.
  */
-import { contact } from '../../src/data/site';
+import { contact } from '../src/data/site';
 
 export const LIMITS = {
   name: { min: 2, max: 80 },

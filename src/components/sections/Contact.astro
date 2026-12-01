@@ -1,7 +1,7 @@
 ---
 /**
  * Kontakt: dane, godziny, mapa (ilustracja, bez Google), formularz.
- * Formularz wysyła się do /api/contact (functions/api/contact.ts) – tam jest walidacja,
+ * Formularz wysyła się do /api/contact (worker/contact.ts) – tam jest walidacja,
  * Turnstile, limit wysyłek i wysyłka maila. Limity długości (maxlength) tutaj są tylko
  * dla wygody – serwer i tak sprawdza wszystko ponownie.
  * Bez JS formularz też działa: zwykły POST + przekierowanie na stronę z wynikiem.
@@ -12,7 +12,7 @@ import SectionHead from '../ui/SectionHead.astro';
 
 const b = site.business;
 // Klucz PUBLICZNY Turnstile (może być w HTML). Klucz prywatny jest tylko na serwerze.
-const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || contact.turnstileSiteKey;
 ---
 
 <section class="section contact" id="kontakt" aria-labelledby="contact-title">

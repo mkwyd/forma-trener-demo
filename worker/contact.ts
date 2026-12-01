@@ -1,5 +1,5 @@
 /**
- * POST /api/contact – Cloudflare Pages Function (kod działa na serwerze Cloudflare, nie w przeglądarce).
+ * POST /api/contact – obsługa formularza w Cloudflare Worker (kod działa na serwerze Cloudflare, nie w przeglądarce).
  *
  * Kolejność kontroli (od najtańszej do najdroższej):
  *  1. metoda, rozmiar, pochodzenie zapytania (Origin),
@@ -11,17 +11,7 @@
  *
  * Sekrety (TURNSTILE_SECRET_KEY, RESEND_API_KEY) są tylko w zmiennych środowiskowych Cloudflare.
  */
-import { validate, type ContactData } from '../_lib/validate';
-
-interface Env {
-  TURNSTILE_SECRET_KEY?: string;
-  RESEND_API_KEY?: string;
-  CONTACT_TO_EMAIL?: string;
-  CONTACT_FROM_EMAIL?: string;
-  /** "true" = nie wysyłaj maila, tylko wypisz go w logach (testy lokalne). */
-  MAIL_DRY_RUN?: string;
-  RATE_LIMIT?: KVNamespace;
-}
+import { validate, type ContactData } from './validate';
 
 const MAX_BODY_BYTES = 16 * 1024; // formularz tekstowy nigdy nie potrzebuje więcej
 const RATE_LIMIT_MAX = 5; // wiadomości…
@@ -30,7 +20,7 @@ const RATE_LIMIT_WINDOW = 60 * 60; // …na godzinę z jednego IP
 // ---------- Odpowiedzi ----------
 
 /**
- * Plik _headers działa tylko dla plików statycznych – odpowiedzi funkcji muszą mieć
+ * Plik _headers działa tylko dla plików statycznych – odpowiedzi Workera muszą mieć
  * nagłówki bezpieczeństwa ustawione tutaj. API zwraca tylko JSON, więc CSP może być
  * najostrzejsze z możliwych: „nic nie wolno”.
  */
@@ -145,7 +135,15 @@ async function sendEmail(env: Env, data: ContactData): Promise<boolean> {
 
 // ---------- Obsługa zapytania ----------
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export async function handleContact(request: Request, env: Env): Promise<Response> {
+  // 0. Tylko POST (np. wejście na /api/contact w przeglądarce dostaje 405).
+  if (request.method !== 'POST') {
+    return new Response('Method Not Allowed', {
+      status: 405,
+      headers: { ...SECURITY_HEADERS, Allow: 'POST', 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  }
+
   // 1a. Pochodzenie: formularz może wysłać tylko nasza własna strona.
   const origin = request.headers.get('Origin');
   if (origin && origin !== new URL(request.url).origin) {
@@ -205,11 +203,4 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   return reply(request, 200, { ok: true });
-};
-
-/** Każda inna metoda niż POST (np. wejście na /api/contact w przeglądarce). */
-export const onRequest: PagesFunction<Env> = async () =>
-  new Response('Method Not Allowed', {
-    status: 405,
-    headers: { ...SECURITY_HEADERS, Allow: 'POST', 'Content-Type': 'text/plain; charset=utf-8' },
-  });
+}

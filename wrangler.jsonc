@@ -1,0 +1,32 @@
+// Konfiguracja Cloudflare Worker (hosting strony + obsługa formularza).
+// Nie ma tu żadnych sekretów – TURNSTILE_SECRET_KEY i RESEND_API_KEY ustawia się w panelu
+// Cloudflare (Worker → Settings → Variables and Secrets) albo lokalnie w .dev.vars.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "forma-trener-demo",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+
+  // Publiczny adres: forma-trener-demo.<twoja-subdomena>.workers.dev
+  "workers_dev": true,
+  "preview_urls": false,
+
+  // Pliki strony zbudowane przez Astro. _headers i _redirects z dist/ działają tak jak w Pages.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash", // /polityka-prywatnosci zamiast /polityka-prywatnosci/
+    "not_found_handling": "404-page", // nieistniejący adres → nasza strona 404.html
+  },
+
+  // Magazyn KV na limit wysyłek formularza (5 / godzinę / IP).
+  // ID nie jest sekretem – to tylko identyfikator magazynu na Twoim koncie.
+  "kv_namespaces": [{ "binding": "RATE_LIMIT", "id": "UZUPELNIJ_ID_KV" }],
+
+  // Zwykłe (jawne) zmienne. Tryb demo: formularz działa, ale mail nie jest wysyłany.
+  "vars": {
+    "MAIL_DRY_RUN": "true",
+  },
+
+  "observability": { "enabled": true },
+}

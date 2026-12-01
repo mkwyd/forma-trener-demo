@@ -1,5 +1,5 @@
 /**
- * Integracja Astro: po zbudowaniu strony generuje plik dist/_headers dla Cloudflare Pages.
+ * Integracja Astro: po zbudowaniu strony generuje plik dist/_headers dla Cloudflare (Workers Static Assets – ten sam format co Pages).
  *
  * Dlaczego automatycznie? Content-Security-Policy zezwala tylko na skrypty z naszego serwera
  * ('self') plus konkretne skrypty wpisane w HTML – rozpoznawane po skrócie SHA-256 ich treści.

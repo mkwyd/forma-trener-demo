@@ -34,7 +34,7 @@ export interface Link {
 
 export const site = {
   /** Adres docelowy strony (bez ukośnika na końcu). Używany w SEO, sitemap i OG. */
-  url: 'https://forma-trener-demo.pages.dev',
+  url: 'https://forma-trener-demo.maks-wydorski.workers.dev',
   lang: 'pl',
   locale: 'pl_PL',
 
@@ -410,6 +410,12 @@ export const contact = {
   title: 'Napisz, od czego chcesz zacząć',
   text: 'Odpowiadam w ciągu jednego dnia roboczego. Wolisz porozmawiać? Zadzwoń albo napisz na WhatsAppie.',
   bookingLabel: 'Umów termin online',
+  /**
+   * Klucz PUBLICZNY Cloudflare Turnstile (Site Key) – jawny z założenia, trafia do HTML.
+   * Klucz PRYWATNY (Secret Key) nigdy tu nie wpisuj – tylko w panelu Cloudflare.
+   * Lokalnie można go nadpisać zmienną PUBLIC_TURNSTILE_SITE_KEY w pliku .env.
+   */
+  turnstileSiteKey: 'UZUPELNIJ_SITE_KEY',
   mapButton: 'Otwórz w Google Maps',
   form: {
     // Lista usług w polu wyboru (bierze nazwy z oferty + opcja „nie wiem”).

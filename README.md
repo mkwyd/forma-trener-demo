@@ -7,7 +7,7 @@ Szybka, dostępna i bezpieczna strona-wizytówka dla lokalnej firmy, przygotowan
 całą treść zmienia się w jednym pliku, a sekcje można włączać, wyłączać i przestawiać.
 
 **Technologia:** [Astro 7](https://astro.build) (statyczny HTML), czysty CSS, ~3 KB JavaScriptu,
-Cloudflare Pages + Pages Functions (formularz), Cloudflare Turnstile (antyspam), Resend (e-mail).
+Cloudflare Workers (hosting + formularz), Cloudflare Turnstile (antyspam), Resend (e-mail).
 
 ---
 
@@ -30,7 +30,7 @@ PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA      # testowy klucz Cloudfla
 
 # .dev.vars – sekrety dla lokalnego serwera Cloudflare
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA  # testowy sekret Cloudflare
-MAIL_DRY_RUN=true                                          # mail wypisze się w terminalu zamiast wysyłki
+MAIL_DRY_RUN=true                                          # tryb demo: mail nie jest wysyłany
 CONTACT_TO_EMAIL=test@example.com
 ```
 
@@ -56,20 +56,23 @@ CONTACT_TO_EMAIL=test@example.com
 
 ---
 
-## Wdrożenie (GitHub → Cloudflare Pages)
+## Wdrożenie (GitHub → Cloudflare Workers)
+
+Strona działa jako Cloudflare Worker ze statycznymi plikami (`wrangler.jsonc`): pliki z `dist/`
+serwuje Cloudflare (z nagłówkami z `_headers`), a kod z `worker/` obsługuje tylko `/api/contact`.
 
 1. Wypchnij repozytorium na GitHub.
-2. Cloudflare → **Workers & Pages → Create → Pages → Connect to Git** → wybierz repozytorium.
-3. Ustawienia budowania: preset **Astro**, polecenie `npm run build`, katalog `dist`.
-   Zmienne budowania: `NODE_VERSION=24`, `PUBLIC_TURNSTILE_SITE_KEY=<klucz publiczny>`.
-4. **Turnstile** (Cloudflare → Turnstile → Add widget): domena `<projekt>.pages.dev`, tryb *Managed*.
-5. **KV** (Workers & Pages → KV → Create namespace, np. `forma-rate-limit`), potem w projekcie
-   Pages: **Settings → Bindings → KV namespace**, nazwa zmiennej `RATE_LIMIT`.
-6. **Resend** (resend.com, darmowe konto) → API Key z uprawnieniem *Sending access*.
-   Bez własnej domeny Resend wysyła tylko na adres, na który założono konto.
-7. Pages → **Settings → Variables and Secrets** (Production), jako *Secret*:
-   `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`.
-8. Ponów wdrożenie (Deployments → Retry). Od teraz każdy `git push` na `main` wdraża stronę.
+2. **KV:** Cloudflare → **Storage & databases → Workers KV → Create** (np. `forma-rate-limit`).
+   Skopiuj jego **ID** do `kv_namespaces` w `wrangler.jsonc`.
+3. **Turnstile:** Cloudflare → **Turnstile → Add widget**, hostname = adres strony
+   (`<nazwa>.<subdomena>.workers.dev` albo własna domena), tryb *Managed*.
+   **Site Key** (publiczny) wpisz w `contact.turnstileSiteKey` w `src/data/site.ts`.
+4. Cloudflare → **Workers & Pages → Create application → Import a repository** → wybierz repozytorium.
+   **Build command:** `npm run build`, **Deploy command:** `npx wrangler deploy`.
+5. Worker → **Settings → Variables and Secrets** → *Secret*: `TURNSTILE_SECRET_KEY`.
+   Do prawdziwej wysyłki maili: `RESEND_API_KEY`, `CONTACT_TO_EMAIL` (Secret) i usuń `MAIL_DRY_RUN`
+   z `wrangler.jsonc`. Bez własnej domeny w Resend maile idą tylko na adres właściciela konta.
+6. Od teraz każdy `git push` na `main` buduje i wdraża stronę.
 
 ---
 
@@ -78,7 +81,7 @@ CONTACT_TO_EMAIL=test@example.com
 - **Brak logiki biznesowej w przeglądarce.** Strona nie przyjmuje płatności; ceny to tylko tekst.
   Gdyby dodać płatności, cena musi pochodzić z serwera / operatora (np. Stripe Payment Links),
   a przeglądarka wysyła jedynie identyfikator produktu – nigdy kwotę.
-- **Formularz (`functions/api/contact.ts`)** – walidacja wszystkich pól na serwerze, limity długości,
+- **Formularz (`worker/contact.ts`)** – walidacja wszystkich pól na serwerze, limity długości,
   usługa tylko z listy, sprawdzanie `Origin`, limit 16 KB, honeypot, weryfikacja tokenu Turnstile
   na serwerze, limit 5 wiadomości/h na IP (KV, przechowywany tylko skrót IP), e-mail jako czysty tekst,
   temat bez znaków nowej linii.
@@ -104,7 +107,8 @@ src/layouts/Base.astro      ← <head>: SEO, Open Graph, fonty
 src/styles/                 ← system projektowy (tokeny, typografia, siatka) i fonty
 src/scripts/                ← menu, animacje, lightbox, formularz (małe, osobne pliki)
 src/pages/                  ← strona główna, polityka prywatności, 404, sitemap, robots, theme.css
-functions/api/contact.ts    ← obsługa formularza na serwerze Cloudflare
+worker/                     ← Cloudflare Worker: obsługa /api/contact, reszta to pliki z dist/
+wrangler.jsonc              ← konfiguracja Workera (pliki strony, KV, zmienne)
 integrations/               ← generowanie nagłówków bezpieczeństwa
 public/                     ← fonty, ikony, obrazek OG
 ```
