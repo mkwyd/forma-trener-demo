@@ -100,6 +100,18 @@ import SectionHead from '../ui/SectionHead.astro';
     margin-top: var(--space-xl);
   }
 
+  /* Od 352 px dwa pakiety obok siebie – na telefonie cennik o połowę krótszy */
+  @media (min-width: 22rem) {
+    .pricing__plans {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .pricing__plan {
+      padding-inline: var(--space-s);
+    }
+    .pricing__plan.is-featured {
+      margin-inline: 0;
+    }
+  }
   @media (min-width: 48rem) {
     .pricing__plans {
       grid-template-columns: repeat(2, 1fr);
