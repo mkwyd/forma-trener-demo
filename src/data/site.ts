@@ -409,8 +409,17 @@ export const contact = {
     consent: 'Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na wiadomość, zgodnie z',
     consentLink: 'polityką prywatności',
     submit: 'Wyślij wiadomość',
+    sending: 'Wysyłam…',
     success: 'Dziękuję! Wiadomość dotarła – odezwę się w ciągu jednego dnia roboczego.',
     error: 'Nie udało się wysłać wiadomości. Spróbuj ponownie albo zadzwoń.',
+    turnstileNote: 'Formularz chroni Cloudflare Turnstile – bez ciasteczek śledzących.',
+    // Strony pokazywane, gdy formularz wysłano bez JavaScriptu
+    successPage: { title: 'Wiadomość wysłana', back: 'Wróć na stronę główną' },
+    errorPage: {
+      title: 'Coś poszło nie tak',
+      text: 'Sprawdź, czy wszystkie pola są wypełnione, i spróbuj jeszcze raz. Możesz też po prostu zadzwonić.',
+      back: 'Wróć do formularza',
+    },
   },
 };
 

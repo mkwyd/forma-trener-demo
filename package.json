@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "preview:cf": "astro build && wrangler pages dev dist --kv RATE_LIMIT --compatibility-date=2026-11-01 --port 8788"
   },
   "dependencies": {
     "astro": "7.4.13"

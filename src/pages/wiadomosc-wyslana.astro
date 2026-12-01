@@ -1,0 +1,27 @@
+---
+/** Potwierdzenie wysyłki – widoczne tylko, gdy formularz wysłano bez JavaScriptu. */
+import Base from '../layouts/Base.astro';
+import { site, contact } from '../data/site';
+const p = contact.form.successPage;
+---
+
+<Base title={`${p.title} – ${site.business.brand}`} noindex>
+  <section class="section">
+    <div class="container msg">
+      <h1 class="msg__title">{p.title}</h1>
+      <p class="lead muted">{contact.form.success}</p>
+      <a class="btn" href="/">{p.back}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .msg {
+    display: grid;
+    gap: var(--space-l);
+    justify-items: start;
+  }
+  .msg__title {
+    font-size: var(--step-4);
+  }
+</style>

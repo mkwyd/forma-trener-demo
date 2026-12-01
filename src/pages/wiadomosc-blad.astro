@@ -1,0 +1,36 @@
+---
+/** Błąd wysyłki – widoczny tylko, gdy formularz wysłano bez JavaScriptu. */
+import Base from '../layouts/Base.astro';
+import { site, contact } from '../data/site';
+import { telHref } from '../lib/format';
+const p = contact.form.errorPage;
+---
+
+<Base title={`${p.title} – ${site.business.brand}`} noindex>
+  <section class="section">
+    <div class="container msg">
+      <h1 class="msg__title">{p.title}</h1>
+      <p class="lead muted">{p.text}</p>
+      <div class="msg__actions">
+        <a class="btn" href="/#kontakt">{p.back}</a>
+        <a class="btn btn--outline" href={telHref(site.business.phone)}>{site.business.phone}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .msg {
+    display: grid;
+    gap: var(--space-l);
+    justify-items: start;
+  }
+  .msg__title {
+    font-size: var(--step-4);
+  }
+  .msg__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+</style>
