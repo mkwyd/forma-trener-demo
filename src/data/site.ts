@@ -415,7 +415,7 @@ export const contact = {
    * Klucz PRYWATNY (Secret Key) nigdy tu nie wpisuj – tylko w panelu Cloudflare.
    * Lokalnie można go nadpisać zmienną PUBLIC_TURNSTILE_SITE_KEY w pliku .env.
    */
-  turnstileSiteKey: 'UZUPELNIJ_SITE_KEY',
+  turnstileSiteKey: '0x4AAAAAAGbbXvXqqWN7F3JJ',
   mapButton: 'Otwórz w Google Maps',
   form: {
     // Lista usług w polu wyboru (bierze nazwy z oferty + opcja „nie wiem”).

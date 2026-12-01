@@ -21,7 +21,7 @@
 
   // Magazyn KV na limit wysyłek formularza (5 / godzinę / IP).
   // ID nie jest sekretem – to tylko identyfikator magazynu na Twoim koncie.
-  "kv_namespaces": [{ "binding": "RATE_LIMIT", "id": "UZUPELNIJ_ID_KV" }],
+  "kv_namespaces": [{ "binding": "RATE_LIMIT", "id": "aa0b983322534362975c967cb13541d4" }],
 
   // Zwykłe (jawne) zmienne. Tryb demo: formularz działa, ale mail nie jest wysyłany.
   "vars": {
