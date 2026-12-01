@@ -16,11 +16,13 @@ import path from 'node:path';
 /** Zewnętrzne źródło, którego potrzebuje Turnstile (skrypt + ramka z wyzwaniem). */
 const TURNSTILE = 'https://challenges.cloudflare.com';
 
-const buildCsp = (scriptHashes) =>
+const buildCsp = (scriptHashes, styleHashes) =>
   [
     "default-src 'self'", // domyślnie: tylko nasz serwer
     `script-src 'self' ${scriptHashes.join(' ')} ${TURNSTILE}`, // brak 'unsafe-inline'!
-    "style-src 'self'", // style tylko z plików CSS – brak 'unsafe-inline'
+    // CSS jest wklejony w HTML (szybsze pierwsze wyświetlenie) – dopuszczony po skrótach,
+    // więc wstrzyknięty <style> albo atrybut style="…" nadal zostanie zablokowany.
+    `style-src 'self' ${styleHashes.join(' ')}`,
     "img-src 'self' data:",
     "font-src 'self'",
     "connect-src 'self'", // fetch tylko do naszego /api/contact
@@ -57,17 +59,22 @@ export default function securityHeadersIntegration() {
       'astro:build:done': async ({ dir, logger }) => {
         const outDir = fileURLToPath(dir);
         const hashes = new Set();
+        const styleHashes = new Set();
+        const sha = (body) => `'sha256-${createHash('sha256').update(body).digest('base64')}'`;
         const inlineScript = /<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g;
+        const inlineStyle = /<style[^>]*>([\s\S]*?)<\/style>/g;
 
         for (const file of await htmlFiles(outDir)) {
           const html = await readFile(file, 'utf8');
           for (const [, body] of html.matchAll(inlineScript)) {
-            if (!body.trim()) continue;
-            hashes.add(`'sha256-${createHash('sha256').update(body).digest('base64')}'`);
+            if (body.trim()) hashes.add(sha(body));
+          }
+          for (const [, body] of html.matchAll(inlineStyle)) {
+            if (body.trim()) styleHashes.add(sha(body));
           }
         }
 
-        const csp = buildCsp([...hashes]);
+        const csp = buildCsp([...hashes], [...styleHashes]);
         const content = [
           '# Plik generowany automatycznie przez integrations/security-headers.mjs – nie edytuj ręcznie.',
           '',
@@ -84,7 +91,7 @@ export default function securityHeadersIntegration() {
         ].join('\n');
 
         await writeFile(path.join(outDir, '_headers'), content);
-        logger.info(`_headers wygenerowany (${hashes.size} skrót(y) skryptów inline w CSP).`);
+        logger.info(`_headers wygenerowany (CSP: ${hashes.size} skrypt(y) i ${styleHashes.size} styl(e) inline po skrótach).`);
       },
     },
   };

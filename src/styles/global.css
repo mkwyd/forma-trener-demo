@@ -1,7 +1,7 @@
 /*
  * System projektowy FORMA
  * ------------------------------------------------------------
- * Kolory i nazwy fontów przychodzą z /theme.css (generowany z site.ts).
+ * Kolory i nazwy fontów przychodzą z src/lib/theme.ts (generowane z site.ts).
  * Tutaj: skala typografii, odstępy, siatka i podstawowe elementy.
  * Podejście mobile-first: style bazowe = telefon, @media (min-width) = większe ekrany.
  */

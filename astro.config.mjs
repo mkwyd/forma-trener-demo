@@ -10,9 +10,9 @@ export default defineConfig({
   trailingSlash: 'never',
   build: {
     format: 'file',
-    // CSS zawsze jako osobne pliki, nigdy jako <style> w HTML.
-    // Dzięki temu Content-Security-Policy może mieć style-src 'self' bez 'unsafe-inline'.
-    inlineStylesheets: 'never',
+    // CSS wklejony w HTML: strona nie czeka na osobne pliki CSS (szybsze LCP na telefonie).
+    // CSP nadal bez 'unsafe-inline' – integracja security-headers dopuszcza te <style> po skrótach SHA-256.
+    inlineStylesheets: 'always',
   },
   vite: {
     build: {
